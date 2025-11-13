@@ -32,19 +32,20 @@ export interface SceneConfig {
   connections: Connection[];
 }
 
+// Vibrant, clear colors for bright background
 export const NODE_COLORS: Record<NodeType, string> = {
-  'ai-agent': '#3b82f6',    // blue-500
-  'web-app': '#8b5cf6',     // violet-500
-  'mobile-app': '#ec4899',  // pink-500
-  'api': '#06b6d4',         // cyan-500
-  'database': '#10b981',    // emerald-500
-  'crm': '#f59e0b',         // amber-500
-  'analytics': '#6366f1',   // indigo-500
-  'ai-service': '#a855f7',  // purple-500
-  'llm': '#f97316',         // orange-500
-  'integration-service': '#84cc16', // lime-500
-  'integration': '#facc15', // yellow-400
-  'custom': '#64748b',      // slate-500
+  'ai-agent': '#3b82f6',        // Frontend - primary blue
+  'web-app': '#3b82f6',         // Frontend - primary blue
+  'mobile-app': '#3b82f6',      // Frontend - primary blue
+  'api': '#1d4ed8',             // Backend - darker blue
+  'database': '#4f46e5',        // Data - indigo
+  'crm': '#475569',             // External - slate
+  'analytics': '#475569',       // External - slate
+  'ai-service': '#7c3aed',      // AI orchestration - purple
+  'llm': '#a78bfa',             // LLM - lighter purple
+  'integration-service': '#f59e0b', // Integration hub - amber
+  'integration': '#fbbf24',     // Integration service - amber
+  'custom': '#64748b',          // Custom - slate
 };
 
 export const NODE_LABELS: Record<NodeType, string> = {

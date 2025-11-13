@@ -44,37 +44,25 @@ export function ConnectionLine({ connection, sourcePos, targetPos }: ConnectionL
     return curve;
   }, [sourcePos, targetPos]);
 
-  // Animate opacity and glow for active connections
+  // Subtle animate opacity for active connections
   useFrame((state) => {
     if (lineRef.current && connection.active) {
-      const pulse = Math.sin(state.clock.elapsedTime * 2) * 0.2;
-      lineRef.current.material.opacity = 0.6 + pulse;
+      const pulse = Math.sin(state.clock.elapsedTime * 1.5) * 0.1;
+      lineRef.current.material.opacity = 0.5 + pulse;
     }
   });
 
-  const lineColor = connection.active ? '#60a5fa' : '#64748b';
-  const lineOpacity = connection.active ? 0.7 : 0.3;
+  const lineColor = connection.active ? '#3b82f6' : '#cbd5e1';
+  const lineOpacity = connection.active ? 0.6 : 0.3;
 
   return (
-    <>
-      <Line
-        ref={lineRef}
-        points={points}
-        color={lineColor}
-        lineWidth={connection.active ? 3 : 2}
-        transparent
-        opacity={lineOpacity}
-      />
-      {/* Glow effect for active connections */}
-      {connection.active && (
-        <Line
-          points={points}
-          color={lineColor}
-          lineWidth={6}
-          transparent
-          opacity={0.2}
-        />
-      )}
-    </>
+    <Line
+      ref={lineRef}
+      points={points}
+      color={lineColor}
+      lineWidth={connection.active ? 2 : 1.5}
+      transparent
+      opacity={lineOpacity}
+    />
   );
 }

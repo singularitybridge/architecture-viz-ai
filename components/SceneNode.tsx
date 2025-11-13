@@ -21,16 +21,32 @@ export function SceneNode({ node }: SceneNodeProps) {
 
   const isSelected = selectedNodeId === node.id;
   const isAIAgent = node.type === 'ai-agent';
+  const isLLM = node.type === 'llm';
+  const isIntegration = node.type === 'integration';
+  const isAPI = node.type === 'api';
+  const isDatabase = node.type === 'database';
+  const isAIService = node.type === 'ai-service';
+  const isIntegrationService = node.type === 'integration-service';
 
-  // Floating animation for AI agents
+  // Floating animation for AI-related nodes
   useFrame((state) => {
-    if (meshRef.current && isAIAgent) {
-      meshRef.current.position.y = node.position.y + Math.sin(state.clock.elapsedTime * 0.5) * 0.15;
+    if (meshRef.current && (isAIAgent || isLLM || isAIService)) {
+      meshRef.current.position.y = node.position.y + Math.sin(state.clock.elapsedTime * 0.5) * 0.12;
     }
   });
 
   const baseColor = NODE_COLORS[node.type];
-  const scale = isSelected ? 1.2 : hovered ? 1.15 : 1.0;
+  const scale = isSelected ? 1.15 : hovered ? 1.1 : 1.0;
+
+  // Size based on hierarchy
+  const getNodeSize = () => {
+    if (isAPI) return 1.0; // Central hub - largest
+    if (isDatabase || isAIService || isIntegrationService) return 0.85;
+    if (isLLM || isIntegration) return 0.65; // Smaller service nodes
+    return 0.75; // Default size
+  };
+
+  const nodeSize = getNodeSize();
 
   return (
     <group position={[node.position.x, node.position.y, node.position.z]}>
@@ -54,98 +70,110 @@ export function SceneNode({ node }: SceneNodeProps) {
         castShadow
         receiveShadow
       >
-        {isAIAgent ? (
-          // AI Agent: Icosahedron with enhanced materials
+        {/* Shape based on node type - flat shaded for clarity */}
+        {isAPI ? (
+          // Central API hub: Large octahedron
           <>
-            <icosahedronGeometry args={[0.6, 1]} />
-            <meshStandardMaterial
+            <octahedronGeometry args={[nodeSize, 0]} />
+            <meshLambertMaterial
               color={baseColor}
-              emissive={baseColor}
-              emissiveIntensity={isSelected ? 0.6 : hovered ? 0.4 : 0.3}
-              metalness={0.3}
-              roughness={0.4}
-              envMapIntensity={1.5}
+              flatShading
+            />
+          </>
+        ) : isDatabase ? (
+          // Database: Cylinder with flat faces
+          <>
+            <cylinderGeometry args={[nodeSize * 0.6, nodeSize * 0.6, nodeSize * 1.2, 8]} />
+            <meshLambertMaterial
+              color={baseColor}
+              flatShading
+            />
+          </>
+        ) : isAIService || isAIAgent ? (
+          // AI Services: Icosahedron (floating)
+          <>
+            <icosahedronGeometry args={[nodeSize * 0.7, 0]} />
+            <meshLambertMaterial
+              color={baseColor}
+              flatShading
+            />
+          </>
+        ) : isLLM ? (
+          // LLMs: Low-poly spheres
+          <>
+            <sphereGeometry args={[nodeSize * 0.5, 8, 6]} />
+            <meshLambertMaterial
+              color={baseColor}
+              flatShading
+            />
+          </>
+        ) : isIntegrationService ? (
+          // Integration framework: Dodecahedron
+          <>
+            <dodecahedronGeometry args={[nodeSize * 0.6, 0]} />
+            <meshLambertMaterial
+              color={baseColor}
+              flatShading
+            />
+          </>
+        ) : isIntegration ? (
+          // Integration services: Tetrahedrons
+          <>
+            <tetrahedronGeometry args={[nodeSize * 0.5, 0]} />
+            <meshLambertMaterial
+              color={baseColor}
+              flatShading
             />
           </>
         ) : (
-          // Systems: Rounded box with better materials
+          // Default: Box
           <>
-            <boxGeometry args={[0.8, 0.8, 0.8]} />
-            <meshStandardMaterial
+            <boxGeometry args={[nodeSize * 0.9, nodeSize * 0.9, nodeSize * 0.9]} />
+            <meshLambertMaterial
               color={baseColor}
-              emissive={baseColor}
-              emissiveIntensity={hovered ? 0.2 : 0.1}
-              metalness={0.2}
-              roughness={0.5}
-              envMapIntensity={1.2}
+              flatShading
             />
           </>
         )}
       </mesh>
 
-      {/* Selection glow - brighter and more prominent */}
+      {/* Subtle selection indicator */}
       {isSelected && (
-        <>
-          <mesh scale={scale * 1.15}>
-            {isAIAgent ? (
-              <icosahedronGeometry args={[0.6, 1]} />
-            ) : (
-              <boxGeometry args={[0.8, 0.8, 0.8]} />
-            )}
-            <meshBasicMaterial
-              color="#ffffff"
-              transparent
-              opacity={0.4}
-              wireframe
-            />
-          </mesh>
-          {/* Outer glow */}
-          <mesh scale={scale * 1.3}>
-            {isAIAgent ? (
-              <icosahedronGeometry args={[0.6, 1]} />
-            ) : (
-              <boxGeometry args={[0.8, 0.8, 0.8]} />
-            )}
-            <meshBasicMaterial
-              color={baseColor}
-              transparent
-              opacity={0.2}
-            />
-          </mesh>
-        </>
-      )}
-
-      {/* Enhanced wireframe overlay for AI agents */}
-      {isAIAgent && (
-        <mesh scale={scale}>
-          <icosahedronGeometry args={[0.6, 1]} />
+        <mesh scale={scale * 1.12}>
+          {isAPI ? (
+            <octahedronGeometry args={[nodeSize, 0]} />
+          ) : isDatabase ? (
+            <cylinderGeometry args={[nodeSize * 0.6, nodeSize * 0.6, nodeSize * 1.2, 16]} />
+          ) : isAIService || isAIAgent ? (
+            <icosahedronGeometry args={[nodeSize * 0.7, 1]} />
+          ) : isLLM ? (
+            <sphereGeometry args={[nodeSize * 0.5, 16, 16]} />
+          ) : isIntegrationService ? (
+            <dodecahedronGeometry args={[nodeSize * 0.6, 0]} />
+          ) : isIntegration ? (
+            <tetrahedronGeometry args={[nodeSize * 0.5, 0]} />
+          ) : (
+            <boxGeometry args={[nodeSize * 0.9, nodeSize * 0.9, nodeSize * 0.9]} />
+          )}
           <meshBasicMaterial
-            color="#60a5fa"
+            color="#ffffff"
             transparent
-            opacity={hovered ? 0.3 : 0.2}
+            opacity={0.25}
             wireframe
           />
         </mesh>
       )}
 
-      {/* Glow effect for all nodes */}
-      <pointLight
-        position={[0, 0, 0]}
-        intensity={isSelected ? 2.0 : hovered ? 1.0 : 0.5}
-        color={baseColor}
-        distance={3}
-      />
-
-      {/* Label */}
+      {/* Label - clean typography */}
       {showLabels && (
         <Text
-          position={[0, isAIAgent ? 1.2 : 1.0, 0]}
-          fontSize={0.3}
-          color="#f1f5f9"
+          position={[0, nodeSize * 1.5, 0]}
+          fontSize={0.28}
+          color="#1e293b"
           anchorX="center"
           anchorY="middle"
-          outlineWidth={0.05}
-          outlineColor="#0f172a"
+          outlineWidth={0.02}
+          outlineColor="#ffffff"
         >
           {node.label}
         </Text>

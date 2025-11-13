@@ -16,8 +16,8 @@ export function Scene3DClient() {
   return (
     <Canvas
       camera={{
-        position: [0, 8, 15],
-        fov: 50,
+        position: [0, 0, 18],
+        fov: 45,
       }}
       className="w-full h-full"
       gl={{
@@ -29,41 +29,14 @@ export function Scene3DClient() {
       dpr={[1, 2]}
       shadows
     >
-      {/* Atmospheric effects */}
-      <color attach="background" args={['#0f172a']} />
-      <Stars
-        radius={100}
-        depth={50}
-        count={1000}
-        factor={4}
-        saturation={0}
-        fade
-        speed={0.5}
-      />
+      {/* Bright, clean background */}
+      <color attach="background" args={['#f8fafc']} />
 
-      {/* Environment for reflections */}
-      <Environment preset="night" environmentIntensity={0.3} />
+      {/* Environment for subtle reflections */}
+      <Environment preset="city" environmentIntensity={0.4} />
 
       {/* Lighting */}
       <SceneLighting />
-
-      {/* Enhanced Grid */}
-      {showGrid && (
-        <Grid
-          args={[50, 50]}
-          cellSize={1}
-          cellThickness={0.8}
-          cellColor="#3b82f6"
-          sectionSize={5}
-          sectionThickness={1.5}
-          sectionColor="#60a5fa"
-          fadeDistance={35}
-          fadeStrength={1}
-          followCamera={false}
-          infiniteGrid={false}
-          position={[0, -0.01, 0]}
-        />
-      )}
 
       {/* Nodes */}
       {nodes.map((node) => (
@@ -87,16 +60,16 @@ export function Scene3DClient() {
         );
       })}
 
-      {/* Camera Controls */}
+      {/* Camera Controls - optimized for front-facing view */}
       <OrbitControls
         makeDefault
-        minDistance={8}
+        minDistance={12}
         maxDistance={30}
-        minPolarAngle={Math.PI / 6}
-        maxPolarAngle={Math.PI / 2.2}
+        minPolarAngle={Math.PI / 3}
+        maxPolarAngle={Math.PI / 1.8}
         enableDamping
         dampingFactor={0.05}
-        rotateSpeed={0.5}
+        rotateSpeed={0.4}
         zoomSpeed={0.8}
       />
     </Canvas>
