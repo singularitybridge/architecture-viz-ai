@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D AI Agents Architecture Visualization: Implementation Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .terminal {
+            background: #0f172a;
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .terminal .prompt { color: #22d3ee; }
+        .terminal .comment { color: #475569; }
+        .terminal .success { color: #86efac; }
+
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .code-block .keyword { color: #c084fc; }
+        .code-block .string { color: #86efac; }
+        .code-block .comment { color: #64748b; }
+        .code-block .number { color: #fbbf24; }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+    <div class="max-w-6xl mx-auto px-6 py-12">
+
+        <!-- Header -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-4">
+                <svg class="w-10 h-10 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                </svg>
+                <h1 class="text-4xl font-light text-slate-900">3D AI Agents Architecture Visualization</h1>
+            </div>
+            <p class="text-lg text-slate-600 ml-13 max-w-3xl">
+                A Next.js-based 3D interactive system for visualizing AI agent integration into customer technology stacks.
+                Designed for elegant demonstrations of agent-system connections and data flows.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-6 ml-13">
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">Next.js 15</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">React Three Fiber</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">TypeScript</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">Three.js</span>
+                <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-sm">Tailwind CSS</span>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <h2 class="text-2xl font-light">Executive Summary</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4 ml-9">
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Core Technology</h3>
+                    <p class="text-sm text-slate-600">React Three Fiber (R3F) provides declarative 3D rendering in React, with Three.js underneath for performance and flexibility</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Key Innovation</h3>
+                    <p class="text-sm text-slate-600">Real-time 3D visualization of AI agent topology with interactive node manipulation, connection tracing, and data flow animation</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Implementation Timeline</h3>
+                    <p class="text-sm text-slate-600">4 phases over 3-4 weeks: Foundation → Core 3D → Interactions → Polish</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requirements -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                </svg>
+                <h2 class="text-2xl font-light">User Stories & Requirements</h2>
+            </div>
+            <div class="space-y-4 ml-9">
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">US-001</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-sm mb-2">Visualize System Architecture</h3>
+                            <p class="text-sm text-slate-600 mb-3">
+                                As a <strong>sales engineer</strong>, I want to visualize how AI agents integrate into a customer's existing technology stack,
+                                so that I can clearly demonstrate the value proposition during demos.
+                            </p>
+                            <div class="space-y-1 text-xs text-slate-600">
+                                <p><strong>Acceptance Criteria:</strong></p>
+                                <ul class="list-disc ml-4 space-y-1">
+                                    <li>3D scene displays different node types (AI agents, databases, APIs, web apps, mobile apps)</li>
+                                    <li>Visual distinction between node types through geometry, color, and labels</li>
+                                    <li>Connections between nodes are clearly visible with directional flow</li>
+                                    <li>Scene loads within 2 seconds on modern hardware</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">US-002</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-sm mb-2">Interactive Camera Control</h3>
+                            <p class="text-sm text-slate-600 mb-3">
+                                As a <strong>presenter</strong>, I want to control the 3D camera smoothly and intuitively,
+                                so that I can focus on specific parts of the architecture during presentations.
+                            </p>
+                            <div class="space-y-1 text-xs text-slate-600">
+                                <p><strong>Acceptance Criteria:</strong></p>
+                                <ul class="list-disc ml-4 space-y-1">
+                                    <li>Mouse drag rotates camera around the scene center</li>
+                                    <li>Mouse wheel zooms in/out with smooth animation</li>
+                                    <li>Double-click on node centers it in view</li>
+                                    <li>Reset button returns camera to default position</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">US-003</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-sm mb-2">Node Details & Interactions</h3>
+                            <p class="text-sm text-slate-600 mb-3">
+                                As a <strong>technical architect</strong>, I want to select nodes and view their details,
+                                so that I can explain specific integration points and data flows.
+                            </p>
+                            <div class="space-y-1 text-xs text-slate-600">
+                                <p><strong>Acceptance Criteria:</strong></p>
+                                <ul class="list-disc ml-4 space-y-1">
+                                    <li>Click on node highlights it and shows details panel</li>
+                                    <li>Details panel shows: name, type, description, connections</li>
+                                    <li>Hover on node displays tooltip with key information</li>
+                                    <li>Selected node connections are highlighted</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">US-004</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-sm mb-2">Data Flow Animation</h3>
+                            <p class="text-sm text-slate-600 mb-3">
+                                As a <strong>product manager</strong>, I want to see animated data flow between nodes,
+                                so that I can demonstrate how information moves through the integrated system.
+                            </p>
+                            <div class="space-y-1 text-xs text-slate-600">
+                                <p><strong>Acceptance Criteria:</strong></p>
+                                <ul class="list-disc ml-4 space-y-1">
+                                    <li>Particles flow along connection lines</li>
+                                    <li>Flow direction matches data direction (arrows or particle movement)</li>
+                                    <li>Toggle button to enable/disable animations</li>
+                                    <li>Animation speed is adjustable</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-medium">US-005</span>
+                        <div class="flex-1">
+                            <h3 class="font-medium text-sm mb-2">Custom Architecture Configuration</h3>
+                            <p class="text-sm text-slate-600 mb-3">
+                                As a <strong>solutions architect</strong>, I want to load custom architecture configurations,
+                                so that I can demonstrate different customer scenarios.
+                            </p>
+                            <div class="space-y-1 text-xs text-slate-600">
+                                <p><strong>Acceptance Criteria:</strong></p>
+                                <ul class="list-disc ml-4 space-y-1">
+                                    <li>JSON configuration format defines nodes and connections</li>
+                                    <li>Upload JSON file or paste JSON in UI</li>
+                                    <li>Validation ensures data integrity</li>
+                                    <li>Save current configuration as preset</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Architecture -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                </svg>
+                <h2 class="text-2xl font-light">Technical Architecture</h2>
+            </div>
+
+            <div class="ml-9 space-y-8">
+                <!-- Tech Stack -->
+                <div>
+                    <h3 class="font-medium text-lg mb-4">Recommended Tech Stack</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h4 class="font-medium text-sm mb-3">Core Framework</h4>
+                            <div class="space-y-2 text-sm text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>Next.js</span>
+                                    <code class="mono text-xs">15.1.1</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>React</span>
+                                    <code class="mono text-xs">19.x</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>TypeScript</span>
+                                    <code class="mono text-xs">5.3+</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h4 class="font-medium text-sm mb-3">3D Rendering</h4>
+                            <div class="space-y-2 text-sm text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>@react-three/fiber</span>
+                                    <code class="mono text-xs">^8.15.0</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>@react-three/drei</span>
+                                    <code class="mono text-xs">^9.96.0</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>three</span>
+                                    <code class="mono text-xs">^0.161.0</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h4 class="font-medium text-sm mb-3">UI & Styling</h4>
+                            <div class="space-y-2 text-sm text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>Tailwind CSS</span>
+                                    <code class="mono text-xs">^3.4.0</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>shadcn/ui</span>
+                                    <code class="mono text-xs">latest</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>lucide-react</span>
+                                    <code class="mono text-xs">latest</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h4 class="font-medium text-sm mb-3">State & Utilities</h4>
+                            <div class="space-y-2 text-sm text-slate-600">
+                                <div class="flex justify-between">
+                                    <span>zustand</span>
+                                    <code class="mono text-xs">^4.5.0</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>zod</span>
+                                    <code class="mono text-xs">^3.22.0</code>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>@react-spring/three</span>
+                                    <code class="mono text-xs">^9.7.0</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architecture Diagram -->
+                <div>
+                    <h3 class="font-medium text-lg mb-4">System Architecture</h3>
+                    <div class="p-6 bg-slate-50 rounded-lg border border-slate-200">
+                        <pre class="text-xs text-slate-600 mono overflow-x-auto">
+┌─────────────────────────────────────────────────────────────────┐
+│                        Next.js App Router                        │
+│  ┌────────────────┐  ┌────────────────┐  ┌─────────────────┐  │
+│  │   Page Route   │  │   API Routes   │  │  Layout/Metadata │  │
+│  └────────┬───────┘  └────────┬───────┘  └─────────────────┘  │
+└───────────┼──────────────────┼──────────────────────────────────┘
+            │                  │
+            │                  ▼
+            │         ┌────────────────────┐
+            │         │  Configuration API │
+            │         │  - Load presets    │
+            │         │  - Validate JSON   │
+            │         └────────────────────┘
+            │
+            ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                      React Component Layer                         │
+│  ┌──────────────────────────────────────────────────────────────┐ │
+│  │  Scene3D (Main Canvas Component)                             │ │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │ │
+│  │  │   Camera    │  │  Lighting   │  │   Environment/Sky   │ │ │
+│  │  └─────────────┘  └─────────────┘  └─────────────────────┘ │ │
+│  │  ┌──────────────────────────────────────────────────────┐   │ │
+│  │  │  GraphRenderer                                        │   │ │
+│  │  │  - NodeGroup (AI Agents, Systems, Databases)        │   │ │
+│  │  │  - ConnectionLines (with flow animation)            │   │ │
+│  │  │  - InteractionHandlers (raycasting, selection)      │   │ │
+│  │  └──────────────────────────────────────────────────────┘   │ │
+│  └──────────────────────────────────────────────────────────────┘ │
+│  ┌──────────────────────────────────────────────────────────────┐ │
+│  │  ControlPanel (2D Overlay)                                   │ │
+│  │  - Camera controls     - Node details panel                  │ │
+│  │  - Animation toggles   - Configuration loader                │ │
+│  │  - Scene presets       - Export/Share                        │ │
+│  └──────────────────────────────────────────────────────────────┘ │
+└───────────────────────────────────────────────────────────────────┘
+            │
+            ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                         State Management                           │
+│  ┌──────────────────────┐  ┌─────────────────────────────────┐   │
+│  │  useSceneStore       │  │  useInteractionStore            │   │
+│  │  - nodes             │  │  - selectedNode                 │   │
+│  │  - connections       │  │  - hoveredNode                  │   │
+│  │  - layout            │  │  - cameraPosition               │   │
+│  └──────────────────────┘  └─────────────────────────────────┘   │
+└───────────────────────────────────────────────────────────────────┘
+            │
+            ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                      Three.js Rendering Layer                      │
+│  - WebGLRenderer (with antialiasing)                              │
+│  - Scene graph with optimized geometry                            │
+│  - Instanced meshes for better performance                        │
+│  - Custom shaders for effects (optional)                          │
+└───────────────────────────────────────────────────────────────────┘
+                        </pre>
+                    </div>
+                </div>
+
+                <!-- Key Technical Decisions -->
+                <div>
+                    <h3 class="font-medium text-lg mb-4">Key Technical Decisions</h3>
+                    <div class="space-y-3">
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <div class="flex items-start gap-3">
+                                <span class="text-lg">1️⃣</span>
+                                <div>
+                                    <h4 class="font-medium text-sm mb-1">React Three Fiber over Raw Three.js</h4>
+                                    <p class="text-sm text-slate-600"><strong>Rationale:</strong> R3F provides React-native declarative syntax, automatic cleanup, and better integration with React state/effects. The drei library adds essential helpers (OrbitControls, Html, etc.) that save significant development time.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <div class="flex items-start gap-3">
+                                <span class="text-lg">2️⃣</span>
+                                <div>
+                                    <h4 class="font-medium text-sm mb-1">Zustand for State Management</h4>
+                                    <p class="text-sm text-slate-600"><strong>Rationale:</strong> Lightweight, minimal boilerplate, and excellent performance. Avoids React Context re-render issues that can impact 3D performance. Easy to integrate with R3F components.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <div class="flex items-start gap-3">
+                                <span class="text-lg">3️⃣</span>
+                                <div>
+                                    <h4 class="font-medium text-sm mb-1">Force-Directed Graph Layout Algorithm</h4>
+                                    <p class="text-sm text-slate-600"><strong>Rationale:</strong> Nodes automatically position themselves based on connections, creating organic, readable layouts. We'll implement a simplified version of d3-force adapted for 3D space, or use existing libraries like 3d-force-graph if needed.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <div class="flex items-start gap-3">
+                                <span class="text-lg">4️⃣</span>
+                                <div>
+                                    <h4 class="font-medium text-sm mb-1">Instance Rendering for Performance</h4>
+                                    <p class="text-sm text-slate-600"><strong>Rationale:</strong> When displaying many similar nodes, InstancedMesh dramatically improves performance by reducing draw calls. Essential for scaling to large architectures (100+ nodes).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <div class="flex items-start gap-3">
+                                <span class="text-lg">5️⃣</span>
+                                <div>
+                                    <h4 class="font-medium text-sm mb-1">JSON Configuration Format</h4>
+                                    <p class="text-sm text-slate-600"><strong>Rationale:</strong> Simple, human-readable, and easily generated from backend systems or manual editing. Zod schemas provide runtime validation. Example format below:</p>
+                                    <div class="mt-2 terminal p-3 rounded text-xs">
+                                        <div class="comment">// architecture-config.json</div>
+                                        <div>{</div>
+                                        <div>  <span class="keyword">"nodes"</span>: [</div>
+                                        <div>    { <span class="keyword">"id"</span>: <span class="string">"agent-1"</span>, <span class="keyword">"type"</span>: <span class="string">"ai-agent"</span>, <span class="keyword">"label"</span>: <span class="string">"Sales Agent"</span> },</div>
+                                        <div>    { <span class="keyword">"id"</span>: <span class="string">"db-1"</span>, <span class="keyword">"type"</span>: <span class="string">"database"</span>, <span class="keyword">"label"</span>: <span class="string">"Customer DB"</span> }</div>
+                                        <div>  ],</div>
+                                        <div>  <span class="keyword">"connections"</span>: [</div>
+                                        <div>    { <span class="keyword">"from"</span>: <span class="string">"agent-1"</span>, <span class="keyword">"to"</span>: <span class="string">"db-1"</span>, <span class="keyword">"bidirectional"</span>: <span class="keyword">true</span> }</div>
+                                        <div>  ]</div>
+                                        <div>}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Structure -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                </svg>
+                <h2 class="text-2xl font-light">Project Structure</h2>
+            </div>
+            <div class="ml-9">
+                <div class="terminal p-6 rounded-lg text-sm">
+                    <pre class="mono">
+architecture-viz-ai/
+├── <span class="keyword">app/</span>                          <span class="comment"># Next.js 15 app directory</span>
+│   ├── <span class="keyword">page.tsx</span>                 <span class="comment"># Main 3D visualization page</span>
+│   ├── <span class="keyword">layout.tsx</span>               <span class="comment"># Root layout with fonts/metadata</span>
+│   ├── <span class="keyword">globals.css</span>              <span class="comment"># Tailwind imports</span>
+│   └── <span class="keyword">api/</span>
+│       ├── <span class="keyword">config/</span>
+│       │   ├── <span class="keyword">route.ts</span>         <span class="comment"># Load/validate configurations</span>
+│       │   └── <span class="keyword">presets/</span>
+│       │       └── <span class="keyword">route.ts</span>     <span class="comment"># List available presets</span>
+│       └── <span class="keyword">export/</span>
+│           └── <span class="keyword">route.ts</span>         <span class="comment"># Export scene as image/JSON</span>
+│
+├── <span class="keyword">components/</span>                  <span class="comment"># React components</span>
+│   ├── <span class="keyword">scene/</span>                   <span class="comment"># 3D scene components</span>
+│   │   ├── <span class="keyword">Scene3D.tsx</span>          <span class="comment"># Main Canvas wrapper</span>
+│   │   ├── <span class="keyword">Camera.tsx</span>           <span class="comment"># Camera setup and controls</span>
+│   │   ├── <span class="keyword">Lighting.tsx</span>         <span class="comment"># Scene lighting configuration</span>
+│   │   ├── <span class="keyword">Environment.tsx</span>      <span class="comment"># Background/environment</span>
+│   │   └── <span class="keyword">GraphRenderer.tsx</span>    <span class="comment"># Orchestrates nodes/connections</span>
+│   │
+│   ├── <span class="keyword">nodes/</span>                   <span class="comment"># Node type components</span>
+│   │   ├── <span class="keyword">AIAgentNode.tsx</span>      <span class="comment"># AI agent visualization</span>
+│   │   ├── <span class="keyword">DatabaseNode.tsx</span>     <span class="comment"># Database node</span>
+│   │   ├── <span class="keyword">APINode.tsx</span>          <span class="comment"># API/service node</span>
+│   │   ├── <span class="keyword">WebAppNode.tsx</span>       <span class="comment"># Web application node</span>
+│   │   ├── <span class="keyword">MobileAppNode.tsx</span>    <span class="comment"># Mobile app node</span>
+│   │   └── <span class="keyword">NodeLabel.tsx</span>        <span class="comment"># 3D/HTML text labels</span>
+│   │
+│   ├── <span class="keyword">connections/</span>             <span class="comment"># Connection visualization</span>
+│   │   ├── <span class="keyword">ConnectionLine.tsx</span>   <span class="comment"># Single connection</span>
+│   │   ├── <span class="keyword">FlowParticles.tsx</span>    <span class="comment"># Animated data flow</span>
+│   │   └── <span class="keyword">ConnectionGroup.tsx</span>  <span class="comment"># All connections</span>
+│   │
+│   ├── <span class="keyword">ui/</span>                      <span class="comment"># shadcn/ui components</span>
+│   │   ├── <span class="keyword">button.tsx</span>
+│   │   ├── <span class="keyword">card.tsx</span>
+│   │   ├── <span class="keyword">dialog.tsx</span>
+│   │   ├── <span class="keyword">select.tsx</span>
+│   │   ├── <span class="keyword">slider.tsx</span>
+│   │   ├── <span class="keyword">switch.tsx</span>
+│   │   └── <span class="keyword">tooltip.tsx</span>
+│   │
+│   ├── <span class="keyword">controls/</span>                <span class="comment"># 2D UI controls overlay</span>
+│   │   ├── <span class="keyword">ControlPanel.tsx</span>     <span class="comment"># Main control panel</span>
+│   │   ├── <span class="keyword">CameraControls.tsx</span>   <span class="comment"># Camera UI controls</span>
+│   │   ├── <span class="keyword">AnimationControls.tsx</span><span class="comment"># Animation toggles</span>
+│   │   ├── <span class="keyword">NodeDetails.tsx</span>      <span class="comment"># Selected node info panel</span>
+│   │   ├── <span class="keyword">ConfigLoader.tsx</span>     <span class="comment"># Load/upload configs</span>
+│   │   └── <span class="keyword">PresetSelector.tsx</span>   <span class="comment"># Choose preset layouts</span>
+│   │
+│   └── <span class="keyword">providers/</span>               <span class="comment"># Context providers</span>
+│       └── <span class="keyword">ThemeProvider.tsx</span>    <span class="comment"># Theme configuration</span>
+│
+├── <span class="keyword">lib/</span>                         <span class="comment"># Utility libraries</span>
+│   ├── <span class="keyword">stores/</span>                  <span class="comment"># Zustand state stores</span>
+│   │   ├── <span class="keyword">scene-store.ts</span>       <span class="comment"># Scene state (nodes, connections)</span>
+│   │   └── <span class="keyword">interaction-store.ts</span> <span class="comment"># User interaction state</span>
+│   │
+│   ├── <span class="keyword">layout/</span>                  <span class="comment"># Graph layout algorithms</span>
+│   │   ├── <span class="keyword">force-directed.ts</span>    <span class="comment"># Force-directed layout</span>
+│   │   ├── <span class="keyword">circular.ts</span>          <span class="comment"># Circular layout</span>
+│   │   └── <span class="keyword">hierarchical.ts</span>      <span class="comment"># Hierarchical layout</span>
+│   │
+│   ├── <span class="keyword">schemas/</span>                 <span class="comment"># Zod validation schemas</span>
+│   │   ├── <span class="keyword">config-schema.ts</span>     <span class="comment"># Configuration validation</span>
+│   │   └── <span class="keyword">node-schema.ts</span>       <span class="comment"># Node type validation</span>
+│   │
+│   ├── <span class="keyword">utils/</span>                   <span class="comment"># Helper utilities</span>
+│   │   ├── <span class="keyword">colors.ts</span>            <span class="comment"># Color schemes for nodes</span>
+│   │   ├── <span class="keyword">geometry.ts</span>          <span class="comment"># 3D math helpers</span>
+│   │   └── <span class="keyword">animation.ts</span>         <span class="comment"># Animation utilities</span>
+│   │
+│   └── <span class="keyword">utils.ts</span>                 <span class="comment"># cn() and general utils</span>
+│
+├── <span class="keyword">public/</span>                      <span class="comment"># Static assets</span>
+│   ├── <span class="keyword">presets/</span>                 <span class="comment"># Preset configurations</span>
+│   │   ├── <span class="keyword">simple-integration.json</span>
+│   │   ├── <span class="keyword">complex-system.json</span>
+│   │   └── <span class="keyword">multi-agent.json</span>
+│   └── <span class="keyword">textures/</span>                <span class="comment"># Optional 3D textures</span>
+│
+├── <span class="keyword">config/</span>                      <span class="comment"># Configuration files</span>
+│   ├── <span class="keyword">site.ts</span>                  <span class="comment"># Site metadata</span>
+│   └── <span class="keyword">node-types.ts</span>            <span class="comment"># Node type definitions</span>
+│
+├── <span class="keyword">types/</span>                       <span class="comment"># TypeScript type definitions</span>
+│   ├── <span class="keyword">graph.ts</span>                 <span class="comment"># Node, Connection types</span>
+│   ├── <span class="keyword">layout.ts</span>                <span class="comment"># Layout algorithm types</span>
+│   └── <span class="keyword">interaction.ts</span>           <span class="comment"># Interaction event types</span>
+│
+├── <span class="keyword">hooks/</span>                       <span class="comment"># Custom React hooks</span>
+│   ├── <span class="keyword">use-graph-layout.ts</span>      <span class="comment"># Graph layout hook</span>
+│   ├── <span class="keyword">use-node-selection.ts</span>    <span class="comment"># Node selection logic</span>
+│   └── <span class="keyword">use-animation.ts</span>         <span class="comment"># Animation control hook</span>
+│
+├── <span class="keyword">package.json</span>
+├── <span class="keyword">tsconfig.json</span>
+├── <span class="keyword">tailwind.config.ts</span>
+├── <span class="keyword">next.config.js</span>
+├── <span class="keyword">components.json</span>             <span class="comment"># shadcn/ui config</span>
+└── <span class="keyword">README.md</span>
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementation Timeline -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <h2 class="text-2xl font-light">Implementation Timeline</h2>
+            </div>
+            <div class="ml-9 space-y-6">
+
+                <!-- Phase 1 -->
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-lg bg-slate-900 text-white flex items-center justify-center font-medium">01</div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="font-medium text-lg">Phase 1: Foundation Setup</h3>
+                                <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs">Week 1</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-3">
+                                Initialize project, install dependencies, set up basic 3D scene with camera and lighting.
+                            </p>
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Next.js 15 project initialization with TypeScript</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Install R3F, drei, Three.js, Tailwind, shadcn/ui</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create Scene3D component with Canvas setup</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Implement basic camera with OrbitControls</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Set up lighting (ambient + directional)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create Zustand stores (scene-store, interaction-store)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Define TypeScript types (graph.ts, node.ts)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create Zod schemas for configuration validation</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-slate-200">
+                                <span class="text-xs text-slate-500">Deliverable: Running 3D scene with camera controls</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-lg bg-slate-900 text-white flex items-center justify-center font-medium">02</div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="font-medium text-lg">Phase 2: Core 3D Visualization</h3>
+                                <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs">Week 2</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-3">
+                                Build node components, connection rendering, and basic graph layout algorithm.
+                            </p>
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create node components (AIAgentNode, DatabaseNode, APINode, etc.)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Design distinct visual styles for each node type (geometry, color)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Implement NodeLabel component (3D text or HTML overlay)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Build ConnectionLine component for edges</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Implement force-directed layout algorithm (3D adaptation)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create GraphRenderer to orchestrate nodes and connections</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Add sample preset configurations (JSON files)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Test with simple and complex graph structures</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-slate-200">
+                                <span class="text-xs text-slate-500">Deliverable: Functional 3D graph with multiple node types and connections</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-lg bg-slate-900 text-white flex items-center justify-center font-medium">03</div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="font-medium text-lg">Phase 3: Interactions & Controls</h3>
+                                <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs">Week 3</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-3">
+                                Add interactive features, UI controls, and data flow animations.
+                            </p>
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Implement raycasting for node selection (click/hover)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create NodeDetails panel for displaying node information</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Build ControlPanel with camera controls (reset, zoom, rotation)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Add PresetSelector for loading different architectures</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create ConfigLoader for uploading/pasting JSON configurations</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Implement FlowParticles for animated data flow visualization</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Add AnimationControls (toggle, speed adjustment)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Implement connection highlighting on node selection</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create API routes for config loading and validation</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-slate-200">
+                                <span class="text-xs text-slate-500">Deliverable: Fully interactive 3D visualization with UI controls</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-lg bg-slate-900 text-white flex items-center justify-center font-medium">04</div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="font-medium text-lg">Phase 4: Polish & Optimization</h3>
+                                <span class="px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs">Week 4</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-3">
+                                Performance optimization, visual polish, documentation, and deployment preparation.
+                            </p>
+                            <div class="space-y-2">
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Optimize rendering with InstancedMesh for similar nodes</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Add frustum culling and LOD (Level of Detail) if needed</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Implement smooth camera transitions (spring animations)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Add loading states and error handling</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create export functionality (screenshot, config download)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Enhance visual aesthetics (shadows, reflections, post-processing)</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Add responsive design for mobile/tablet viewing</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Write comprehensive README and API documentation</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Create demo preset configurations for various scenarios</span>
+                                </div>
+                                <div class="flex items-start gap-2 text-sm">
+                                    <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Deploy to Vercel with environment configuration</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-slate-200">
+                                <span class="text-xs text-slate-500">Deliverable: Production-ready 3D visualization system</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Specifications -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <h2 class="text-2xl font-light">API Endpoints</h2>
+            </div>
+            <div class="ml-9 space-y-4">
+
+                <!-- API 1 -->
+                <div class="terminal p-4 rounded-lg text-sm">
+                    <div class="comment text-xs mb-1"># Load configuration from preset</div>
+                    <div class="prompt">$ GET /api/config/presets</div>
+                    <div class="success text-xs mt-2">→ Returns list of available preset configurations</div>
+                    <div class="mt-3 text-xs">
+                        <div class="comment">Response:</div>
+                        <div>{</div>
+                        <div>  <span class="keyword">"presets"</span>: [</div>
+                        <div>    { <span class="keyword">"id"</span>: <span class="string">"simple-integration"</span>, <span class="keyword">"name"</span>: <span class="string">"Simple Integration"</span> },</div>
+                        <div>    { <span class="keyword">"id"</span>: <span class="string">"complex-system"</span>, <span class="keyword">"name"</span>: <span class="string">"Complex System"</span> }</div>
+                        <div>  ]</div>
+                        <div>}</div>
+                    </div>
+                </div>
+
+                <!-- API 2 -->
+                <div class="terminal p-4 rounded-lg text-sm">
+                    <div class="comment text-xs mb-1"># Get specific preset configuration</div>
+                    <div class="prompt">$ GET /api/config?preset=simple-integration</div>
+                    <div class="success text-xs mt-2">→ Returns full configuration JSON for the preset</div>
+                    <div class="mt-3 text-xs">
+                        <div class="comment">Response:</div>
+                        <div>{</div>
+                        <div>  <span class="keyword">"nodes"</span>: [</div>
+                        <div>    {</div>
+                        <div>      <span class="keyword">"id"</span>: <span class="string">"agent-1"</span>,</div>
+                        <div>      <span class="keyword">"type"</span>: <span class="string">"ai-agent"</span>,</div>
+                        <div>      <span class="keyword">"label"</span>: <span class="string">"Sales Agent"</span>,</div>
+                        <div>      <span class="keyword">"description"</span>: <span class="string">"Handles customer inquiries"</span>,</div>
+                        <div>      <span class="keyword">"position"</span>: { <span class="keyword">"x"</span>: <span class="number">0</span>, <span class="keyword">"y"</span>: <span class="number">0</span>, <span class="keyword">"z"</span>: <span class="number">0</span> }</div>
+                        <div>    }</div>
+                        <div>  ],</div>
+                        <div>  <span class="keyword">"connections"</span>: [...]</div>
+                        <div>}</div>
+                    </div>
+                </div>
+
+                <!-- API 3 -->
+                <div class="terminal p-4 rounded-lg text-sm">
+                    <div class="comment text-xs mb-1"># Validate custom configuration</div>
+                    <div class="prompt">$ POST /api/config/validate</div>
+                    <div class="success text-xs mt-2">→ Validates configuration JSON against Zod schema</div>
+                    <div class="mt-3 text-xs">
+                        <div class="comment">Request body:</div>
+                        <div>{</div>
+                        <div>  <span class="keyword">"config"</span>: { <span class="comment">/* full config object */</span> }</div>
+                        <div>}</div>
+                        <div class="mt-2 comment">Response (success):</div>
+                        <div>{</div>
+                        <div>  <span class="keyword">"valid"</span>: <span class="keyword">true</span>,</div>
+                        <div>  <span class="keyword">"config"</span>: { <span class="comment">/* validated config */</span> }</div>
+                        <div>}</div>
+                        <div class="mt-2 comment">Response (error):</div>
+                        <div>{</div>
+                        <div>  <span class="keyword">"valid"</span>: <span class="keyword">false</span>,</div>
+                        <div>  <span class="keyword">"errors"</span>: [<span class="string">"nodes[0].type: Invalid enum value"</span>]</div>
+                        <div>}</div>
+                    </div>
+                </div>
+
+                <!-- API 4 -->
+                <div class="terminal p-4 rounded-lg text-sm">
+                    <div class="comment text-xs mb-1"># Export scene as image</div>
+                    <div class="prompt">$ POST /api/export/image</div>
+                    <div class="success text-xs mt-2">→ Exports current scene as PNG image (server-side rendering)</div>
+                    <div class="mt-3 text-xs">
+                        <div class="comment">Request body:</div>
+                        <div>{</div>
+                        <div>  <span class="keyword">"config"</span>: { <span class="comment">/* current scene config */</span> },</div>
+                        <div>  <span class="keyword">"width"</span>: <span class="number">1920</span>,</div>
+                        <div>  <span class="keyword">"height"</span>: <span class="number">1080</span>,</div>
+                        <div>  <span class="keyword">"cameraPosition"</span>: { <span class="keyword">"x"</span>: <span class="number">10</span>, <span class="keyword">"y"</span>: <span class="number">10</span>, <span class="keyword">"z"</span>: <span class="number">10</span> }</div>
+                        <div>}</div>
+                        <div class="mt-2 comment">Response:</div>
+                        <div>{</div>
+                        <div>  <span class="keyword">"imageUrl"</span>: <span class="string">"/exports/scene-20250114-1234.png"</span></div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Models -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                </svg>
+                <h2 class="text-2xl font-light">Data Models & Types</h2>
+            </div>
+            <div class="ml-9 space-y-4">
+
+                <!-- Node Type -->
+                <div class="code-block p-4 rounded-lg text-sm">
+                    <div class="comment text-xs mb-2">// types/graph.ts - Core node definition</div>
+                    <pre class="mono"><span class="keyword">interface</span> Node {
+  <span class="keyword">id</span>: <span class="keyword">string</span>;                    <span class="comment">// Unique identifier</span>
+  <span class="keyword">type</span>: NodeType;                 <span class="comment">// Type of node</span>
+  <span class="keyword">label</span>: <span class="keyword">string</span>;                  <span class="comment">// Display name</span>
+  <span class="keyword">description</span>?: <span class="keyword">string</span>;           <span class="comment">// Optional description</span>
+  <span class="keyword">position</span>: Vector3;               <span class="comment">// 3D position {x, y, z}</span>
+  <span class="keyword">metadata</span>?: Record&lt;<span class="keyword">string</span>, <span class="keyword">any</span>&gt;; <span class="comment">// Custom properties</span>
+}
+
+<span class="keyword">type</span> NodeType =
+  | <span class="string">"ai-agent"</span>
+  | <span class="string">"database"</span>
+  | <span class="string">"api"</span>
+  | <span class="string">"web-app"</span>
+  | <span class="string">"mobile-app"</span>
+  | <span class="string">"backend-service"</span>;</pre>
+                </div>
+
+                <!-- Connection Type -->
+                <div class="code-block p-4 rounded-lg text-sm">
+                    <div class="comment text-xs mb-2">// types/graph.ts - Connection definition</div>
+                    <pre class="mono"><span class="keyword">interface</span> Connection {
+  <span class="keyword">id</span>: <span class="keyword">string</span>;                    <span class="comment">// Unique identifier</span>
+  <span class="keyword">from</span>: <span class="keyword">string</span>;                   <span class="comment">// Source node ID</span>
+  <span class="keyword">to</span>: <span class="keyword">string</span>;                     <span class="comment">// Target node ID</span>
+  <span class="keyword">bidirectional</span>?: <span class="keyword">boolean</span>;       <span class="comment">// Two-way data flow</span>
+  <span class="keyword">label</span>?: <span class="keyword">string</span>;                 <span class="comment">// Connection description</span>
+  <span class="keyword">animated</span>?: <span class="keyword">boolean</span>;             <span class="comment">// Show flow animation</span>
+  <span class="keyword">metadata</span>?: Record&lt;<span class="keyword">string</span>, <span class="keyword">any</span>&gt;; <span class="comment">// Custom properties</span>
+}</pre>
+                </div>
+
+                <!-- Graph Configuration -->
+                <div class="code-block p-4 rounded-lg text-sm">
+                    <div class="comment text-xs mb-2">// types/graph.ts - Full configuration</div>
+                    <pre class="mono"><span class="keyword">interface</span> GraphConfiguration {
+  <span class="keyword">version</span>: <span class="keyword">string</span>;               <span class="comment">// Config format version</span>
+  <span class="keyword">name</span>: <span class="keyword">string</span>;                  <span class="comment">// Configuration name</span>
+  <span class="keyword">description</span>?: <span class="keyword">string</span>;         <span class="comment">// Configuration description</span>
+  <span class="keyword">nodes</span>: Node[];                <span class="comment">// All nodes in the graph</span>
+  <span class="keyword">connections</span>: Connection[];    <span class="comment">// All connections</span>
+  <span class="keyword">layout</span>?: {
+    <span class="keyword">algorithm</span>: <span class="string">"force-directed"</span> | <span class="string">"circular"</span> | <span class="string">"hierarchical"</span>;
+    <span class="keyword">options</span>?: Record&lt;<span class="keyword">string</span>, <span class="keyword">any</span>&gt;;
+  };
+}</pre>
+                </div>
+
+                <!-- Zod Schema -->
+                <div class="code-block p-4 rounded-lg text-sm">
+                    <div class="comment text-xs mb-2">// lib/schemas/config-schema.ts - Runtime validation</div>
+                    <pre class="mono"><span class="keyword">import</span> { z } <span class="keyword">from</span> <span class="string">"zod"</span>;
+
+<span class="keyword">const</span> NodeSchema = z.object({
+  id: z.string().min(<span class="number">1</span>),
+  type: z.enum([<span class="string">"ai-agent"</span>, <span class="string">"database"</span>, <span class="string">"api"</span>, <span class="string">"web-app"</span>, <span class="string">"mobile-app"</span>, <span class="string">"backend-service"</span>]),
+  label: z.string().min(<span class="number">1</span>),
+  description: z.string().optional(),
+  position: z.object({
+    x: z.number(),
+    y: z.number(),
+    z: z.number(),
+  }).optional(),
+  metadata: z.record(z.any()).optional(),
+});
+
+<span class="keyword">const</span> ConnectionSchema = z.object({
+  id: z.string().min(<span class="number">1</span>),
+  from: z.string().min(<span class="number">1</span>),
+  to: z.string().min(<span class="number">1</span>),
+  bidirectional: z.boolean().optional(),
+  label: z.string().optional(),
+  animated: z.boolean().optional(),
+  metadata: z.record(z.any()).optional(),
+});
+
+<span class="keyword">export const</span> GraphConfigSchema = z.object({
+  version: z.string().default(<span class="string">"1.0.0"</span>),
+  name: z.string().min(<span class="number">1</span>),
+  description: z.string().optional(),
+  nodes: z.array(NodeSchema).min(<span class="number">1</span>),
+  connections: z.array(ConnectionSchema),
+  layout: z.object({
+    algorithm: z.enum([<span class="string">"force-directed"</span>, <span class="string">"circular"</span>, <span class="string">"hierarchical"</span>]).optional(),
+    options: z.record(z.any()).optional(),
+  }).optional(),
+});</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testing Strategy -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <h2 class="text-2xl font-light">Testing & Quality Assurance</h2>
+            </div>
+            <div class="ml-9">
+                <div class="grid md:grid-cols-2 gap-4">
+
+                    <!-- Manual Testing -->
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <h3 class="font-medium text-sm mb-3">Manual Testing</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Visual Verification:</strong> All node types render correctly with distinct styles</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Camera Controls:</strong> Smooth rotation, zoom, and reset functionality</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Interactions:</strong> Click/hover on nodes works as expected</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Animations:</strong> Data flow particles move smoothly along connections</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Configuration Loading:</strong> Presets load correctly, custom JSON accepted</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Performance Testing -->
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <h3 class="font-medium text-sm mb-3">Performance Testing</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Load Time:</strong> Scene renders within 2 seconds</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Frame Rate:</strong> Maintains 60fps with up to 100 nodes</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Memory Usage:</strong> No memory leaks during scene changes</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Bundle Size:</strong> Initial load under 500KB (gzipped)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Device Testing:</strong> Works on modern desktop, laptop, tablet</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Configuration Testing -->
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <h3 class="font-medium text-sm mb-3">Configuration Testing</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Valid JSON:</strong> Correctly validates and loads proper configurations</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Invalid JSON:</strong> Displays clear error messages for malformed data</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Missing Nodes:</strong> Handles dangling connections gracefully</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Large Graphs:</strong> 200+ nodes don't crash the system</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Edge Cases:</strong> Single node, disconnected nodes, cyclic connections</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Browser Compatibility -->
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <h3 class="font-medium text-sm mb-3">Browser Compatibility</h3>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Chrome/Edge:</strong> Latest 2 versions (primary target)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Firefox:</strong> Latest 2 versions</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Safari:</strong> Latest version (macOS/iOS)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>WebGL Support:</strong> Graceful fallback message if WebGL unavailable</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="w-4 h-4 text-slate-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span><strong>Mobile Browsers:</strong> iOS Safari, Chrome Android (basic support)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Considerations -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <h2 class="text-2xl font-light">Performance Optimization</h2>
+            </div>
+            <div class="ml-9 space-y-3">
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Instanced Rendering</h3>
+                    <p class="text-sm text-slate-600">Use InstancedMesh to render multiple nodes of the same type with a single draw call. Critical for scenes with 50+ similar nodes.</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Frustum Culling</h3>
+                    <p class="text-sm text-slate-600">R3F automatically culls objects outside camera view, but ensure objects have proper bounding boxes for accurate culling.</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Level of Detail (LOD)</h3>
+                    <p class="text-sm text-slate-600">For very large graphs, render simplified geometry for distant nodes. Use drei's <code>Detailed</code> component or custom LOD logic.</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Lazy Loading</h3>
+                    <p class="text-sm text-slate-600">Dynamically import 3D components with React.lazy() and Suspense to reduce initial bundle size.</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Debounced Layout Recalculation</h3>
+                    <p class="text-sm text-slate-600">When user changes configuration, debounce force-directed layout calculations to avoid performance spikes.</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <h3 class="font-medium text-sm mb-2">Canvas Settings</h3>
+                    <p class="text-sm text-slate-600">Use <code>dpr={[1, 2]}</code> to cap pixel ratio, <code>frameloop="demand"</code> when scene is static, enable <code>antialias</code> for quality.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="mb-16 fade-in">
+            <div class="flex items-center gap-3 mb-6">
+                <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+                <h2 class="text-2xl font-light">Recommended Next Steps</h2>
+            </div>
+            <div class="ml-9">
+                <div class="p-6 bg-slate-50 rounded-lg border border-slate-200">
+                    <ol class="space-y-4 text-sm text-slate-600">
+                        <li class="flex items-start gap-3">
+                            <span class="font-medium text-slate-900 flex-shrink-0">1.</span>
+                            <div>
+                                <strong class="text-slate-900">Review & Approve:</strong> Stakeholders review this implementation plan and provide feedback on scope, timeline, or priorities.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="font-medium text-slate-900 flex-shrink-0">2.</span>
+                            <div>
+                                <strong class="text-slate-900">Project Initialization:</strong> Run project setup script, install dependencies, configure Next.js 15 with TypeScript and Tailwind.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="font-medium text-slate-900 flex-shrink-0">3.</span>
+                            <div>
+                                <strong class="text-slate-900">Phase 1 Kickoff:</strong> Begin with foundation setup (camera, lighting, basic scene) following the timeline above.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="font-medium text-slate-900 flex-shrink-0">4.</span>
+                            <div>
+                                <strong class="text-slate-900">Design Mockups:</strong> Create visual mockups of node styles and UI controls for early validation with design team.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="font-medium text-slate-900 flex-shrink-0">5.</span>
+                            <div>
+                                <strong class="text-slate-900">Sample Configurations:</strong> Product team provides 3-5 real-world customer scenarios to use as preset configurations.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="font-medium text-slate-900 flex-shrink-0">6.</span>
+                            <div>
+                                <strong class="text-slate-900">Weekly Demos:</strong> Schedule weekly demo sessions to show progress and gather feedback iteratively.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="font-medium text-slate-900 flex-shrink-0">7.</span>
+                            <div>
+                                <strong class="text-slate-900">Documentation:</strong> Maintain up-to-date README, API docs, and user guide throughout development for easy onboarding.
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-16 pt-8 border-t border-slate-200 text-center text-sm text-slate-500 fade-in">
+            <p>Implementation Plan v1.0.0 • Generated 2025-01-14</p>
+            <p class="mt-1">3D AI Agents Architecture Visualization • Next.js 15 + React Three Fiber</p>
+        </div>
+
+    </div>
+</body>
+</html>
