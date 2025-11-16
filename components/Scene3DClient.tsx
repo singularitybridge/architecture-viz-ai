@@ -16,18 +16,18 @@ export function Scene3DClient() {
   return (
     <Canvas
       camera={{
-        position: [0, 0, 18],
-        fov: 45,
+        position: [12, 12, 12],
+        fov: 50,
       }}
       className="w-full h-full"
       gl={{
         antialias: true,
         toneMapping: ACESFilmicToneMapping,
-        toneMappingExposure: 1.2,
+        toneMappingExposure: 1.0,
         outputColorSpace: LinearSRGBColorSpace,
       }}
       dpr={[1, 2]}
-      shadows
+      shadows="soft"
     >
       {/* Bright, clean background */}
       <color attach="background" args={['#f8fafc']} />
@@ -37,6 +37,34 @@ export function Scene3DClient() {
 
       {/* Lighting */}
       <SceneLighting />
+
+      {/* Ground plane for shadows */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1, 0]} receiveShadow>
+        <planeGeometry args={[50, 50]} />
+        <shadowMaterial transparent opacity={0.15} />
+      </mesh>
+
+      {/* Decorative particles around the scene */}
+      {Array.from({ length: 12 }).map((_, i) => {
+        const angle = (i / 12) * Math.PI * 2;
+        const radius = 12 + Math.random() * 3;
+        const x = Math.cos(angle) * radius;
+        const z = Math.sin(angle) * radius;
+        const y = Math.random() * 6 - 1;
+
+        return (
+          <mesh key={`particle-${i}`} position={[x, y, z]}>
+            <sphereGeometry args={[0.1, 8, 8]} />
+            <meshStandardMaterial
+              color="#3b82f6"
+              transparent
+              opacity={0.4}
+              metalness={0.8}
+              roughness={0.2}
+            />
+          </mesh>
+        );
+      })}
 
       {/* Nodes */}
       {nodes.map((node) => (

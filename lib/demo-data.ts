@@ -2,12 +2,12 @@ import { SceneConfig } from '@/types';
 
 export const demoScene: SceneConfig = {
   nodes: [
-    // Frontend Layer (Far left, minimal z-depth)
+    // Frontend Layer - Ground level at back
     {
       id: 'ui',
       label: 'AI Agent UI',
       type: 'web-app',
-      position: { x: -7, y: 1, z: 0 },
+      position: { x: -7, y: 0, z: -3 },
       connections: ['api'],
       metadata: {
         status: 'online',
@@ -19,12 +19,12 @@ export const demoScene: SceneConfig = {
       }
     },
 
-    // Backend Layer - Central Hub (Center-left, grounded)
+    // Backend Layer - Central Hub (elevated, center)
     {
       id: 'api',
       label: 'Agent Hub API',
       type: 'api',
-      position: { x: -2, y: 0, z: 0 },
+      position: { x: -2, y: 1, z: 0 },
       connections: ['ui', 'mongodb', 'vercel-ai', 'integrations-fw'],
       metadata: {
         status: 'online',
@@ -37,12 +37,12 @@ export const demoScene: SceneConfig = {
       }
     },
 
-    // Data Layer (Bottom center, minimal z)
+    // Data Layer - Ground level front
     {
       id: 'mongodb',
       label: 'MongoDB',
       type: 'database',
-      position: { x: -2, y: -2.5, z: 0 },
+      position: { x: -2, y: 0, z: 3 },
       connections: ['api'],
       metadata: {
         status: 'online',
@@ -55,12 +55,12 @@ export const demoScene: SceneConfig = {
       }
     },
 
-    // AI Orchestration Layer (Upper right, minimal z)
+    // AI Orchestration Layer - Elevated right
     {
       id: 'vercel-ai',
       label: 'Vercel AI',
       type: 'ai-service',
-      position: { x: 4, y: 2, z: 0 },
+      position: { x: 4, y: 1.5, z: -1 },
       connections: ['api', 'openai', 'gemini', 'claude'],
       metadata: {
         status: 'online',
@@ -73,12 +73,12 @@ export const demoScene: SceneConfig = {
       }
     },
 
-    // LLM Providers (Horizontal spread at top, minimal z-depth)
+    // LLM Providers - Floating high above
     {
       id: 'openai',
       label: 'OpenAI',
       type: 'llm',
-      position: { x: 7.5, y: 3.2, z: 0.5 },
+      position: { x: 7, y: 3.5, z: -3 },
       connections: ['vercel-ai'],
       metadata: {
         status: 'online',
@@ -93,7 +93,7 @@ export const demoScene: SceneConfig = {
       id: 'gemini',
       label: 'Gemini',
       type: 'llm',
-      position: { x: 4, y: 3.8, z: 0 },
+      position: { x: 4, y: 4, z: -4 },
       connections: ['vercel-ai'],
       metadata: {
         status: 'online',
@@ -108,7 +108,7 @@ export const demoScene: SceneConfig = {
       id: 'claude',
       label: 'Claude',
       type: 'llm',
-      position: { x: 0.5, y: 3.2, z: 0.5 },
+      position: { x: 1, y: 3.5, z: -3 },
       connections: ['vercel-ai'],
       metadata: {
         status: 'online',
@@ -120,12 +120,12 @@ export const demoScene: SceneConfig = {
       }
     },
 
-    // Integration Layer (Lower right, minimal z)
+    // Integration Layer - Mid elevation right front
     {
       id: 'integrations-fw',
       label: 'Integrations Framework',
       type: 'integration-service',
-      position: { x: 4, y: -2, z: 0 },
+      position: { x: 4, y: 1, z: 2 },
       connections: ['api', 'jira', 'notion', 'github'],
       metadata: {
         status: 'online',
@@ -137,12 +137,12 @@ export const demoScene: SceneConfig = {
       }
     },
 
-    // Integration Services (Horizontal spread at bottom right)
+    // Integration Services - Low elevation front
     {
       id: 'jira',
       label: 'Jira',
       type: 'integration',
-      position: { x: 7.5, y: -3.2, z: 0.3 },
+      position: { x: 7, y: 0.5, z: 4 },
       connections: ['integrations-fw'],
       metadata: {
         status: 'online',
@@ -157,7 +157,7 @@ export const demoScene: SceneConfig = {
       id: 'notion',
       label: 'Notion',
       type: 'integration',
-      position: { x: 4, y: -3.8, z: 0 },
+      position: { x: 4, y: 0.5, z: 5 },
       connections: ['integrations-fw'],
       metadata: {
         status: 'online',
@@ -172,7 +172,7 @@ export const demoScene: SceneConfig = {
       id: 'github',
       label: 'GitHub',
       type: 'integration',
-      position: { x: 0.5, y: -3.2, z: 0.3 },
+      position: { x: 1, y: 0.5, z: 4 },
       connections: ['integrations-fw'],
       metadata: {
         status: 'online',
