@@ -6,6 +6,8 @@ import { Text } from '@react-three/drei';
 import { Mesh } from 'three';
 import { Node, NODE_COLORS } from '@/types';
 import { useSceneStore } from '@/store/use-scene-store';
+import { ServerStackModel } from './ServerStackModel';
+import { RobotAgentModel } from './RobotAgentModel';
 
 interface SceneNodeProps {
   node: Node;
@@ -51,41 +53,76 @@ export function SceneNode({ node }: SceneNodeProps) {
 
   return (
     <group position={[node.position.x, node.position.y, node.position.z]}>
-      {/* Node mesh */}
-      <mesh
-        ref={meshRef}
-        scale={scale}
-        rotation={isAPI ? [0, Math.PI / 4, 0] : [0, 0, 0]}
-        onClick={(e) => {
-          e.stopPropagation();
-          selectNode(isSelected ? null : node.id);
-        }}
-        onPointerOver={(e) => {
-          e.stopPropagation();
-          setHovered(true);
-          document.body.style.cursor = 'pointer';
-        }}
-        onPointerOut={() => {
-          setHovered(false);
-          document.body.style.cursor = 'default';
-        }}
-        castShadow
-        receiveShadow
-      >
+      {/* Use 3D models for API and AI Agent nodes, regular mesh for others */}
+      {isAPI ? (
+        <group
+          onClick={(e) => {
+            e.stopPropagation();
+            selectNode(isSelected ? null : node.id);
+          }}
+          onPointerOver={(e) => {
+            e.stopPropagation();
+            setHovered(true);
+            document.body.style.cursor = 'pointer';
+          }}
+          onPointerOut={() => {
+            setHovered(false);
+            document.body.style.cursor = 'default';
+          }}
+        >
+          <ServerStackModel
+            position={[0, 0, 0]}
+            scale={0.8}
+            hovered={hovered}
+            selected={isSelected}
+          />
+        </group>
+      ) : isAIAgent ? (
+        <group
+          onPointerOver={(e) => {
+            e.stopPropagation();
+            setHovered(true);
+            document.body.style.cursor = 'pointer';
+          }}
+          onPointerOut={() => {
+            setHovered(false);
+            document.body.style.cursor = 'default';
+          }}
+        >
+          <RobotAgentModel
+            position={[0, 0, 0]}
+            scale={0.6}
+            hovered={hovered}
+            selected={isSelected}
+            onClick={(e) => {
+              if (e) e.stopPropagation();
+              selectNode(isSelected ? null : node.id);
+            }}
+          />
+        </group>
+      ) : (
+        <mesh
+          ref={meshRef}
+          scale={scale}
+          rotation={[0, 0, 0]}
+          onClick={(e) => {
+            e.stopPropagation();
+            selectNode(isSelected ? null : node.id);
+          }}
+          onPointerOver={(e) => {
+            e.stopPropagation();
+            setHovered(true);
+            document.body.style.cursor = 'pointer';
+          }}
+          onPointerOut={() => {
+            setHovered(false);
+            document.body.style.cursor = 'default';
+          }}
+          castShadow
+          receiveShadow
+        >
         {/* 3D boxes with substantial depth for isometric view */}
-        {isAPI ? (
-          // Central API hub: Tall diamond box
-          <>
-            <boxGeometry args={[nodeSize * 1.4, nodeSize * 1.8, nodeSize * 1.4]} />
-            <meshStandardMaterial
-              color={baseColor}
-              metalness={0.1}
-              roughness={0.4}
-              transparent
-              opacity={0.95}
-            />
-          </>
-        ) : isDatabase ? (
+        {isDatabase ? (
           // Database: Flat wide box (data layer)
           <>
             <boxGeometry args={[nodeSize * 1.2, nodeSize * 0.6, nodeSize * 1.2]} />
@@ -158,15 +195,16 @@ export function SceneNode({ node }: SceneNodeProps) {
             />
           </>
         )}
-      </mesh>
+        </mesh>
+      )}
 
-      {/* Subtle selection indicator - outline box */}
-      {isSelected && (
-        <mesh rotation={isAPI ? [0, Math.PI / 4, 0] : [0, 0, 0]}>
+      {/* Subtle selection indicator - outline box (only for non-API nodes) */}
+      {isSelected && !isAPI && (
+        <mesh>
           <boxGeometry args={[
-            (isAPI ? nodeSize * 1.6 : isLLM || isIntegration ? nodeSize * 0.85 : nodeSize * 1.3),
-            (isAPI ? nodeSize * 2.0 : isDatabase ? nodeSize * 0.8 : isLLM || isIntegration ? nodeSize * 0.9 : nodeSize * 1.6),
-            (isAPI ? nodeSize * 1.6 : isLLM || isIntegration ? nodeSize * 0.85 : nodeSize * 1.3)
+            (isLLM || isIntegration ? nodeSize * 0.85 : nodeSize * 1.3),
+            (isDatabase ? nodeSize * 0.8 : isLLM || isIntegration ? nodeSize * 0.9 : nodeSize * 1.6),
+            (isLLM || isIntegration ? nodeSize * 0.85 : nodeSize * 1.3)
           ]} />
           <meshBasicMaterial
             color="#3b82f6"

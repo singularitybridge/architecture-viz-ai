@@ -2,73 +2,109 @@ import { SceneConfig } from '@/types';
 
 export const demoScene: SceneConfig = {
   nodes: [
-    // Frontend Layer - Ground level at back
+    // Customer-Facing AI Agents - Floating characters at left
     {
-      id: 'ui',
-      label: 'AI Agent UI',
-      type: 'web-app',
-      position: { x: -7, y: 0, z: -3 },
-      connections: ['api'],
+      id: 'agent-cv-reviewer',
+      label: 'CV Reviewer Agent',
+      type: 'ai-agent',
+      position: { x: -6, y: 2, z: 1 },
+      connections: ['core-system'],
       metadata: {
         status: 'online',
-        description: 'Web interface for AI agent management',
+        description: 'AI agent analyzing and reviewing candidate CVs',
         metrics: {
-          'Active Users': 142,
-          'Response Time': '180ms'
+          'CVs Reviewed': 1847,
+          'Avg Time': '2.3s',
+          'Match Score': '89%'
+        }
+      }
+    },
+    {
+      id: 'agent-candidate-support',
+      label: 'Candidate Support Agent',
+      type: 'ai-agent',
+      position: { x: -8, y: 2.5, z: -1 },
+      connections: ['core-system'],
+      metadata: {
+        status: 'online',
+        description: 'AI agent providing support to candidates',
+        metrics: {
+          'Conversations': 342,
+          'Avg Response': '1.1s',
+          'Satisfaction': '96%'
         }
       }
     },
 
-    // Backend Layer - Central Hub (elevated, center)
+    // Core AI Agent System - Central Hub (elevated, center)
     {
-      id: 'api',
-      label: 'Agent Hub API',
+      id: 'core-system',
+      label: 'AI Agent System',
       type: 'api',
       position: { x: -2, y: 1, z: 0 },
-      connections: ['ui', 'mongodb', 'vercel-ai', 'integrations-fw'],
+      connections: ['hr-api', 'ai-orchestration'],
       metadata: {
         status: 'online',
-        description: 'Core API orchestrating AI agents and integrations',
+        description: 'Core CV processing AI agent orchestration system',
         metrics: {
-          'Requests/sec': 2840,
-          'Latency': '32ms',
-          'Uptime': '99.99%'
+          'Active Agents': 2,
+          'Requests/sec': 1420,
+          'Latency': '28ms',
+          'Uptime': '99.97%'
         }
       }
     },
 
-    // Data Layer - Ground level front
+    // HR API Integration - Right side
     {
-      id: 'mongodb',
-      label: 'MongoDB',
-      type: 'database',
-      position: { x: -2, y: 0, z: 3 },
-      connections: ['api'],
+      id: 'hr-api',
+      label: 'HR API',
+      type: 'integration-service',
+      position: { x: 4, y: 1, z: 2 },
+      connections: ['core-system', 'hr-database'],
       metadata: {
         status: 'online',
-        description: 'Primary database for agent data and conversations',
+        description: 'Human Resources API for candidate and position management',
         metrics: {
-          'Collections': 12,
-          'Documents': '2.4M',
-          'Storage': '18.5GB'
+          'Open Positions': 47,
+          'Active Candidates': 892,
+          'API Calls/min': 450
+        }
+      }
+    },
+
+    // HR Database - Ground level front right
+    {
+      id: 'hr-database',
+      label: 'HR Database',
+      type: 'database',
+      position: { x: 4, y: 0, z: 4 },
+      connections: ['hr-api'],
+      metadata: {
+        status: 'online',
+        description: 'Database storing candidate profiles and job positions',
+        metrics: {
+          'Candidate Records': '12.4K',
+          'Job Postings': 247,
+          'Storage': '5.2GB'
         }
       }
     },
 
     // AI Orchestration Layer - Elevated right
     {
-      id: 'vercel-ai',
-      label: 'Vercel AI',
+      id: 'ai-orchestration',
+      label: 'AI Orchestration',
       type: 'ai-service',
-      position: { x: 4, y: 1.5, z: -1 },
-      connections: ['api', 'openai', 'gemini', 'claude'],
+      position: { x: 2, y: 1.5, z: -2 },
+      connections: ['core-system', 'openai', 'claude'],
       metadata: {
         status: 'online',
-        description: 'AI SDK orchestrating multiple LLM providers',
+        description: 'AI orchestration for CV analysis and candidate support',
         metrics: {
-          'Requests/min': 3420,
-          'Avg Tokens': 850,
-          'Models Active': 3
+          'Requests/min': 2340,
+          'Avg Tokens': 920,
+          'Models Active': 2
         }
       }
     },
@@ -78,29 +114,14 @@ export const demoScene: SceneConfig = {
       id: 'openai',
       label: 'OpenAI',
       type: 'llm',
-      position: { x: 7, y: 3.5, z: -3 },
-      connections: ['vercel-ai'],
+      position: { x: 5, y: 3.5, z: -3 },
+      connections: ['ai-orchestration'],
       metadata: {
         status: 'online',
-        description: 'GPT-4 and GPT-3.5 models',
+        description: 'GPT-4 for CV parsing and analysis',
         metrics: {
           'Model': 'GPT-4 Turbo',
-          'Usage': '45%'
-        }
-      }
-    },
-    {
-      id: 'gemini',
-      label: 'Gemini',
-      type: 'llm',
-      position: { x: 4, y: 4, z: -4 },
-      connections: ['vercel-ai'],
-      metadata: {
-        status: 'online',
-        description: 'Google Gemini Pro models',
-        metrics: {
-          'Model': 'Gemini 1.5 Pro',
-          'Usage': '28%'
+          'Usage': '62%'
         }
       }
     },
@@ -108,103 +129,55 @@ export const demoScene: SceneConfig = {
       id: 'claude',
       label: 'Claude',
       type: 'llm',
-      position: { x: 1, y: 3.5, z: -3 },
-      connections: ['vercel-ai'],
+      position: { x: -1, y: 3.5, z: -4 },
+      connections: ['ai-orchestration'],
       metadata: {
         status: 'online',
-        description: 'Anthropic Claude models',
+        description: 'Claude for candidate interaction and support',
         metrics: {
           'Model': 'Claude 3.5 Sonnet',
-          'Usage': '27%'
+          'Usage': '38%'
         }
       }
     },
 
-    // Integration Layer - Mid elevation right front
+    // CV Storage - Ground level front left
     {
-      id: 'integrations-fw',
-      label: 'Integrations Framework',
-      type: 'integration-service',
-      position: { x: 4, y: 1, z: 2 },
-      connections: ['api', 'jira', 'notion', 'github'],
+      id: 'cv-storage',
+      label: 'CV Storage',
+      type: 'database',
+      position: { x: -2, y: 0, z: 3 },
+      connections: ['core-system'],
       metadata: {
         status: 'online',
-        description: 'Manages third-party integrations',
+        description: 'Document storage for candidate CVs and resumes',
         metrics: {
-          'Active Integrations': 3,
-          'Sync Status': 'Live'
-        }
-      }
-    },
-
-    // Integration Services - Low elevation front
-    {
-      id: 'jira',
-      label: 'Jira',
-      type: 'integration',
-      position: { x: 7, y: 0.5, z: 4 },
-      connections: ['integrations-fw'],
-      metadata: {
-        status: 'online',
-        description: 'Project management and issue tracking',
-        metrics: {
-          'Projects': 24,
-          'Issues Synced': 1847
-        }
-      }
-    },
-    {
-      id: 'notion',
-      label: 'Notion',
-      type: 'integration',
-      position: { x: 4, y: 0.5, z: 5 },
-      connections: ['integrations-fw'],
-      metadata: {
-        status: 'online',
-        description: 'Documentation and knowledge base',
-        metrics: {
-          'Pages': 342,
-          'Last Sync': '2min ago'
-        }
-      }
-    },
-    {
-      id: 'github',
-      label: 'GitHub',
-      type: 'integration',
-      position: { x: 1, y: 0.5, z: 4 },
-      connections: ['integrations-fw'],
-      metadata: {
-        status: 'online',
-        description: 'Code repository and version control',
-        metrics: {
-          'Repositories': 18,
-          'Commits Today': 47
+          'CVs Stored': '8.9K',
+          'Formats': 'PDF, DOCX',
+          'Storage': '12.3GB'
         }
       }
     },
   ],
   connections: [
-    // Frontend to Backend
-    { id: 'conn-1', source: 'ui', target: 'api', bidirectional: true, active: true },
+    // Customer-Facing Agents to Core System
+    { id: 'conn-cv-reviewer', source: 'agent-cv-reviewer', target: 'core-system', bidirectional: true, active: true },
+    { id: 'conn-candidate-support', source: 'agent-candidate-support', target: 'core-system', bidirectional: true, active: true },
 
-    // Backend to Data
-    { id: 'conn-2', source: 'api', target: 'mongodb', bidirectional: true, active: true },
+    // Core System to HR API
+    { id: 'conn-hr-api', source: 'core-system', target: 'hr-api', bidirectional: true, active: true },
 
-    // Backend to AI Layer
-    { id: 'conn-3', source: 'api', target: 'vercel-ai', bidirectional: true, active: true },
+    // Core System to AI Orchestration
+    { id: 'conn-ai-orch', source: 'core-system', target: 'ai-orchestration', bidirectional: true, active: true },
 
-    // AI Layer - Vercel AI to LLMs
-    { id: 'conn-4', source: 'vercel-ai', target: 'openai', bidirectional: true, active: true },
-    { id: 'conn-5', source: 'vercel-ai', target: 'gemini', bidirectional: true, active: true },
-    { id: 'conn-6', source: 'vercel-ai', target: 'claude', bidirectional: true, active: true },
+    // Core System to CV Storage
+    { id: 'conn-cv-storage', source: 'core-system', target: 'cv-storage', bidirectional: true, active: true },
 
-    // Backend to Integrations
-    { id: 'conn-7', source: 'api', target: 'integrations-fw', bidirectional: true, active: true },
+    // HR API to HR Database
+    { id: 'conn-hr-db', source: 'hr-api', target: 'hr-database', bidirectional: true, active: true },
 
-    // Integrations Framework to Services
-    { id: 'conn-8', source: 'integrations-fw', target: 'jira', bidirectional: true, active: true },
-    { id: 'conn-9', source: 'integrations-fw', target: 'notion', bidirectional: true, active: true },
-    { id: 'conn-10', source: 'integrations-fw', target: 'github', bidirectional: true, active: true },
+    // AI Orchestration to LLMs
+    { id: 'conn-openai', source: 'ai-orchestration', target: 'openai', bidirectional: true, active: true },
+    { id: 'conn-claude', source: 'ai-orchestration', target: 'claude', bidirectional: true, active: true },
   ]
 };
